@@ -35,23 +35,13 @@ section{min-height:100vh;min-height:100dvh;position:relative;display:flex;align-
 .card p{margin:0 0 16px;font-size:1.02rem}
 .sig{font-family:'Pacifico',cursive,serif;color:var(--pink-d);font-size:1.5rem;margin-top:8px}
 .hint{display:block}
-#confetti2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#gift{background:linear-gradient(180deg,#ffc4da,#ff8fb8 70%,#ff5c9a);flex-direction:column;text-align:center;padding:60px 20px;color:#fff}
-#gift h2{font-family:'Pacifico',cursive,serif;font-weight:400;font-size:clamp(1.7rem,6.5vw,3.2rem);margin:0 0 14px;text-shadow:0 3px 14px rgba(120,0,60,.35);max-width:760px}
-#gift h3{font-size:clamp(1.3rem,5vw,2rem);font-weight:600;margin:0 0 26px}
-.btns{display:flex;gap:18px;justify-content:center;align-items:center;min-height:64px}
-.btns button{font:600 1.1rem 'Poppins',system-ui,sans-serif;border:0;border-radius:999px;padding:14px 38px;cursor:pointer;box-shadow:0 8px 22px rgba(120,0,60,.3)}
-#yes{background:#fff;color:var(--pink-d)}
-#no{background:var(--ink);color:#fff;transition:left .25s ease,top .25s ease}
-#reply{margin-top:26px;font-size:clamp(1.1rem,4vw,1.5rem);min-height:2em}
 #cd{display:flex;gap:clamp(8px,3vw,22px);margin-top:28px;z-index:1}
 #cd div{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);border-radius:18px;padding:14px 10px;min-width:clamp(64px,18vw,104px);backdrop-filter:blur(6px)}
 #cd b{display:block;font-size:clamp(1.8rem,8vw,3.2rem);font-weight:600}
 #cd small{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:300}
 #lockmsg{margin:22px 16px 0;font-weight:300;font-size:clamp(.95rem,3.5vw,1.2rem);z-index:1}
 html.locked,body.locked{overflow:hidden;height:100%;scroll-snap-type:none;touch-action:none}
-body.locked #show,body.locked #wish,body.locked #gift,body.locked .hint{display:none}
-body:not(.locked) #cd,body:not(.locked) #lockmsg{display:none}
+body.locked #show,body.locked #wish,body.locked body:not(.locked) #cd,body:not(.locked) #lockmsg{display:none}
 </style>
 </head>
 <body class="locked">
@@ -78,14 +68,6 @@ body:not(.locked) #cd,body:not(.locked) #lockmsg{display:none}
     <p>Thank you for being you. You are loved, you are celebrated, and you deserve every good thing coming your way. 🎂✨</p>
     <p class="sig">With love, always 🌸</p>
   </div>
-</section>
-
-<section id="gift">
-  <canvas id="confetti2"></canvas>
-  <h2>I genuinely don’t know what to get you that your man won’t 🥲</h2>
-  <h3>Will you be mad?</h3>
-  <div class="btns"><button id="yes">Yes</button><button id="no">No</button></div>
-  <p id="reply"></p>
 </section>
 
 <script>
@@ -127,46 +109,6 @@ var PHOTOS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   }
   draw();
 
-})();
-</script>
-<script>
-(function(){
-  var no=document.getElementById('no'),yes=document.getElementById('yes'),sec=document.getElementById('gift'),rep=document.getElementById('reply');
-  function dodge(e){
-    if(e&&e.preventDefault)e.preventDefault();
-    var r=sec.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight,pad=16;
-    no.style.position='absolute';
-    no.style.left=(pad+Math.random()*(r.width-w-pad*2))+'px';
-    no.style.top=(pad+Math.random()*(r.height-h-pad*2))+'px';
-  }
-  no.addEventListener('mouseenter',dodge);
-  no.addEventListener('touchstart',dodge,{passive:false});
-  no.addEventListener('pointerdown',dodge);
-  no.addEventListener('click',function(e){dodge(e);rep.textContent='Nice try 😏';});
-  yes.addEventListener('click',function(){rep.textContent='Oh no 😭 I’ll make it up to you, I promise! Happy birthday, Mo 💗';});
-})();
-</script>
-<script>
-(function(){
-  var sec=document.getElementById('gift'),c=document.getElementById('confetti2'),x=c.getContext('2d'),W,H,bits=[],vis=false;
-  var cols=['#fff','#ffe3ee','#ffd54f','#b388ff','#80deea','#ff1744','#fff59d'];
-  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
-  size();window.addEventListener('resize',size);
-  function mk(top){return{x:Math.random()*W,y:top?-20:Math.random()*H,r:4+Math.random()*7,vy:1.5+Math.random()*3,vx:-1+Math.random()*2,a:Math.random()*6,va:-.1+Math.random()*.2,col:cols[Math.random()*cols.length|0]}}
-  for(var k=0;k<160;k++)bits.push(mk(false));
-  function draw(){
-    if(vis){
-      x.clearRect(0,0,W,H);
-      bits.forEach(function(p,i){
-        p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.6;p.a+=p.va;
-        if(p.y>H+20)bits[i]=mk(true);
-        x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.col;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore();
-      });
-    }
-    requestAnimationFrame(draw);
-  }
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;size();},{threshold:.1}).observe(sec);}else{vis=true;}
-  draw();
 })();
 </script>
 <script>
